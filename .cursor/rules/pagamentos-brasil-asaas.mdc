@@ -1,0 +1,17 @@
+---
+description: Padrões de integração de pagamentos no Brasil com Asaas (Pix, Boleto e Webhooks idempotentes).
+globs:
+  - "src/lib/asaas/**"
+  - "src/app/api/webhooks/asaas/**"
+  - "**/pagamentos/**"
+alwaysApply: false
+---
+
+# Pagamentos Brasil (Asaas Pix e Boleto)
+
+- Armazene e calcule valores financeiros em centavos inteiros (`integer` ou `bigint`). Converta para reais com duas casas apenas no payload enviado ao gateway ou na formatação da tela.
+- Valide sempre o header `asaas-access-token` recebido no webhook usando comparação em tempo constante (`crypto.timingSafeEqual`).
+- Garanta idempotência persistindo `event.id` (chave única no banco) antes de atualizar pedido, liberar acesso ou enviar recibo.
+- Trate explicitamente `PAYMENT_CONFIRMED`, `PAYMENT_RECEIVED`, `PAYMENT_OVERDUE`, `PAYMENT_REFUNDED` e `PAYMENT_CHARGEBACK_REQUESTED`.
+- Use o ambiente sandbox (`https://api-sandbox.asaas.com/v3`) em desenvolvimento e homologação; nunca teste cobranças contra produção.
+- Fuso horário padrão para datas de vencimento: `America/Sao_Paulo`.

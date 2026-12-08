@@ -1,0 +1,18 @@
+---
+description: Regras obrigatórias de Supabase RLS, isolamento multi-tenant e LGPD em arquivos SQL e integrações de banco.
+globs:
+  - "supabase/**/*.sql"
+  - "sql/**/*.sql"
+  - "src/lib/supabase/**"
+alwaysApply: false
+---
+
+# Supabase RLS e LGPD
+
+- Toda nova tabela no schema `public` precisa incluir `ALTER TABLE public.<tabela> ENABLE ROW LEVEL SECURITY;` no mesmo script de criação.
+- Crie políticas separadas para `SELECT`, `INSERT`, `UPDATE` e `DELETE`, sempre escopadas para `TO authenticated` (ou `TO anon` exclusivamente em formulários públicos `INSERT`-only).
+- Envolva `auth.uid()` em subselect (`(select auth.uid())`) para que o planejador do PostgreSQL faça cache por consulta.
+- Nunca use `USING (true)` ou `WITH CHECK (true)` em tabelas que contenham dados pessoais (clientes, pacientes, pedidos, leads, prontuários, cobranças).
+- Toda função `SECURITY DEFINER` deve fixar `SET search_path = ''` e referenciar tabelas com schema explícito (`public.tabela`).
+- Toda `VIEW` no schema `public` deve declarar `WITH (security_invoker = true)`.
+- Jamais exponha `SUPABASE_SERVICE_ROLE_KEY` ou chaves `sb_secret_*` em variáveis `NEXT_PUBLIC_*`, `VITE_*` ou código de navegador.

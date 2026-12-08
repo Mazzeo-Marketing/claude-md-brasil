@@ -1,0 +1,16 @@
+---
+description: Tom de voz e escrita em português brasileiro natural para copy, telas, e-mails e documentação de produto.
+globs:
+  - "src/app/**"
+  - "src/components/**"
+  - "content/**"
+alwaysApply: true
+---
+
+# Copy e Interface em PT-BR Natural
+
+- Escreva em português brasileiro direto, claro e natural — como um profissional experiente conversando com um cliente real.
+- Evite clichês de texto gerado por IA: "No cenário atual", "Descubra o poder de", "Revolucione sua operação", "Jornada transformadora", "Solução robusta e escalável".
+- Nunca coloque disclaimers defensivos ou avisos que ninguém pediu perto de botões de ação ou checkout.
+- Formate moeda como `R$ 1.290,00`, datas como `dd/MM/aaaa` e horários como `14h30` ou `14:30`.
+- Em menus, títulos e botões, chame cada coisa pelo nome direto — sem metáfora nem rótulo em inglês misturado na tela em português.

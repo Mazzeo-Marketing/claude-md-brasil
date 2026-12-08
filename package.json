@@ -1,0 +1,11 @@
+{
+  "name": "claude-md-brasil",
+  "version": "1.0.0",
+  "description": "Kits PT-BR de CLAUDE.md, AGENTS.md e .cursor/rules para projetos com IA no Brasil.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "validar": "node scripts/validar-kits.mjs",
+    "validar:links": "node scripts/validar-kits.mjs --check-urls"
+  }
+}
